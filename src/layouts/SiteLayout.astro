@@ -4,10 +4,9 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  page?: 'home' | 'sample';
 }
 
-const { title, description, page } = Astro.props;
+const { title, description } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -15,27 +14,10 @@ const { title, description, page } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <title>{title} | PER a bordo</title>
+    <title>{title} | per / en abierto</title>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="/" aria-label="PER a bordo, inicio"><span aria-hidden="true">◎</span> PER a bordo</a>
-        <nav aria-label="Navegación principal">
-          <a href="/" aria-current={page === 'home' ? 'page' : undefined}>Inicio</a>
-          <a href="/curso/ut-01/" aria-current={page === 'sample' ? 'page' : undefined}>Muestra UT 1</a>
-        </nav>
-      </div>
-    </header>
-    <main id="contenido" class="container" tabindex="-1">
-      <slot />
-    </main>
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p><strong>PER a bordo</strong><br />Aprender náutica, en abierto.</p>
-        <p>Prototipo estático · Contenido de muestra no oficial.<br />Sin registro, sin seguimiento ni progreso guardado.</p>
-      </div>
-    </footer>
+    <slot />
   </body>
 </html>

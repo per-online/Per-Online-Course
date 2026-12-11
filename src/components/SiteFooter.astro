@@ -1,0 +1,14 @@
+---
+interface Props {
+  reader?: boolean;
+}
+
+const { reader = false } = Astro.props;
+---
+<footer class:list={['site-footer', reader ? 'reader-footer' : 'landing-footer']}>
+  <strong>per / Teoría en abierto</strong>
+  <div>
+    <p>Contenido ilustrativo, incompleto y no oficial. No sustituye la formación práctica ni la documentación oficial vigente.</p>
+    <p>Sin registro, sin seguimiento ni progreso guardado.</p>
+  </div>
+</footer>

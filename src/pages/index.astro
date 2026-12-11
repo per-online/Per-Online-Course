@@ -1,44 +1,68 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/landing.css';
 ---
-<SiteLayout title="Aprende náutica en abierto" description="Una primera muestra pública para estudiar el PER: descubre la nomenclatura náutica a tu ritmo, sin registro." page="home">
-  <section class="hero" aria-labelledby="bienvenida">
-    <div>
-      <p class="eyebrow">Patrón de Embarcaciones de Recreo</p>
-      <h1 id="bienvenida">Tu primera singladura empieza aquí.</h1>
-      <p class="lead">Entiende el barco antes de hacerte a la mar. Un espacio abierto para acercarte a la teoría del PER, concepto a concepto y a tu ritmo.</p>
-      <a class="button" href="/curso/ut-01/">Explorar la muestra de UT 1 <span aria-hidden="true">↗</span></a>
-      <p class="small">Acceso público · Sin cuenta · Sin coste de acceso</p>
-    </div>
-    <figure class="boat-figure">
-      <img src="/images/embarcacion.svg" width="640" height="420" alt="Vista superior de una embarcación: proa arriba, popa abajo, babor a la izquierda y estribor a la derecha, mirando hacia proa." />
-      <figcaption>El primer rumbo: conocer tu embarcación.</figcaption>
-    </figure>
-  </section>
-  <section class="section-block" aria-labelledby="rumbo">
-    <p class="eyebrow">Un proyecto en sus primeros pasos</p>
-    <h2 id="rumbo">La teoría, a la vista de todos.</h2>
-    <p>Las 11 unidades teóricas serán públicas, sin barrera de registro. Por ahora solo está disponible esta pequeña muestra de UT 1: no es un curso completo ni material oficial.</p>
-    <div class="cards">
-      <article class="card">
-        <span class="card-number" aria-hidden="true">01</span>
-        <h3>Un lenguaje compartido</h3>
-        <p>Proa, popa, babor y estribor: empieza por las palabras que nos orientan a bordo.</p>
-      </article>
-      <article class="card">
-        <span class="card-number" aria-hidden="true">02</span>
-        <h3>Lectura sin barreras</h3>
-        <p>Abre la muestra desde el móvil o el ordenador. No necesitas iniciar sesión.</p>
-      </article>
-      <article class="card">
-        <span class="card-number" aria-hidden="true">03</span>
-        <h3>Un alcance honesto</h3>
-        <p>Este prototipo prueba la publicación de páginas. No incluye tests de examen ni certificaciones.</p>
-      </article>
-    </div>
-  </section>
-  <aside class="notice" aria-labelledby="aviso">
-    <h2 id="aviso">Antes de zarpar</h2>
-    <p>Este contenido ilustrativo no sustituye la formación práctica ni la documentación oficial. Consulta siempre el temario vigente y la convocatoria de la administración competente.</p>
-  </aside>
+<SiteLayout title="Entiende el barco. Aprende con calma." description="Una primera lectura pública para acercarte a la teoría del PER, concepto a concepto. Explora una muestra parcial de UT 1, sin registro ni coste de acceso.">
+  <div class="landing-frame">
+    <SiteHeader page="home" />
+    <main id="contenido" tabindex="-1">
+      <section class="landing-hero" aria-labelledby="bienvenida">
+        <div class="landing-intro">
+          <p class="eyebrow">Patrón de Embarcaciones de Recreo</p>
+          <h1 id="bienvenida">Entiende el barco.<br />Aprende con calma.</h1>
+          <p class="landing-description">Una primera lectura para acercarte a la teoría del PER, concepto a concepto. Un poco de contexto, ideas claras y espacio para concentrarte.</p>
+          <a class="button" href="/curso/ut-01/">Empezar la muestra de UT 1 <span aria-hidden="true">→</span></a>
+          <p class="landing-access">Muestra parcial · Sin registro · Sin coste de acceso</p>
+        </div>
+        <aside class="landing-ocean" aria-label="Primera lectura: muestra parcial de nomenclatura náutica">
+          <svg class="landing-contours" viewBox="0 0 440 340" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="water" x1="210" y1="20" x2="370" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#ace6ef" /><stop offset=".45" stop-color="#317f94" /><stop offset="1" stop-color="#153c51" stop-opacity="0" /></linearGradient>
+              <linearGradient id="contour" x1="130" y1="20" x2="400" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#cef1f5" stop-opacity=".8" /><stop offset="1" stop-color="#83c7db" stop-opacity=".08" /></linearGradient>
+            </defs>
+            <path d="M105 370C125 248 370 292 375 177C379 95 242 134 247 77C250 36 340 8 453 -12L490 350Z" fill="url(#water)" />
+            <g stroke="url(#contour)" stroke-width="1">
+              <path d="M58 355C76 235 342 277 347 177C351 95 214 133 219 77C222 23 316 -12 440 -33" />
+              <path d="M81 363C101 242 356 285 361 177C365 95 228 134 233 77C236 30 328 -2 447 -22" />
+              <path d="M105 370C125 248 370 292 375 177C379 95 242 134 247 77C250 36 340 8 453 -12" />
+              <path d="M129 378C150 255 384 300 389 177C393 95 256 135 261 77C264 43 352 18 460 -2" />
+              <path d="M153 386C175 262 398 308 403 177C407 95 270 136 275 77C278 50 364 28 467 8" />
+              <path d="M177 394C200 269 412 316 417 177C421 95 284 137 289 77C292 57 376 38 474 18" />
+              <path d="M201 402C225 276 426 324 431 177C435 95 298 138 303 77C306 64 388 48 481 28" />
+              <path d="M225 410C250 283 440 332 445 177C449 95 312 139 317 77C320 71 400 58 488 38" />
+            </g>
+            <path d="M105 370C125 248 370 292 375 177C379 95 242 134 247 77C250 36 340 8 453 -12" stroke="#c2eef6" stroke-width="1.5" />
+            <circle cx="247" cy="77" r="4" fill="var(--ocean-buoy)" stroke="#103543" stroke-width="1.5" /><circle cx="247" cy="77" r="11" stroke="var(--ocean-buoy)" stroke-opacity=".5" />
+          </svg>
+          <span class="landing-ocean-label">Un punto de partida</span>
+          <div class="landing-ocean-caption"><span>UT 01 / Muestra parcial</span><h2>Nomenclatura<br />náutica</h2><p>Aprender a nombrar lo que ves.</p></div>
+        </aside>
+      </section>
+
+      <section class="landing-first-reading" aria-labelledby="primera-lectura">
+        <div class="landing-reading-copy">
+          <p class="eyebrow">Así empieza la muestra</p>
+          <h2 id="primera-lectura">Cuatro palabras.<br />Una referencia común.</h2>
+          <p>Mirando de <strong>popa</strong> hacia <strong>proa</strong>, <strong>babor</strong> queda a la izquierda y <strong>estribor</strong> a la derecha. Si te giras, los costados del barco no cambian de nombre.</p>
+        </div>
+        <div class="landing-outline">
+          <p class="landing-outline-label">Qué vas a encontrar</p>
+          <ol>
+            <li><span aria-hidden="true">01</span><div><strong>Orientarse a bordo</strong><p>Las partes del barco y sus costados.</p></div></li>
+            <li><span aria-hidden="true">02</span><div><strong>Forma y dimensiones</strong><p>Una introducción a eslora, manga y calado.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><strong>Una idea, puesta a prueba</strong><p>Una pregunta con explicación, sin guardar respuestas.</p></div></li>
+          </ol>
+          <a href="/curso/ut-01/#orientacion">Leer el primer concepto <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="landing-project" id="proyecto" aria-labelledby="el-proyecto">
+        <div><p class="eyebrow">Un proyecto en abierto</p><h2 id="el-proyecto">Paso a paso.<br />Sin barreras de acceso.</h2></div>
+        <div><p>Las 11 unidades teóricas del PER serán públicas. Hoy solo puedes explorar una <strong>muestra parcial de UT 1</strong>. La unidad completa y las demás unidades aún no están disponibles.</p><p>Sin cuentas, sin seguimiento y sin progreso guardado. Lee a tu ritmo y vuelve cuando quieras.</p></div>
+      </section>
+    </main>
+    <SiteFooter />
+  </div>
 </SiteLayout>

@@ -1,0 +1,85 @@
+.landing-frame { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
+.landing-header { min-height: 82px; }
+.landing-header nav { margin-left: auto; color: var(--ocean-muted); }
+.landing-hero { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .92fr); align-items: center; gap: 56px; padding: 48px 0 44px; }
+.landing-intro > .eyebrow { font-size: 13px; letter-spacing: .08em; margin-bottom: 18px; }
+.landing-intro h1 { font-size: clamp(40px, 3.75vw, 54px); line-height: 1.12; font-weight: 600; letter-spacing: -.048em; }
+.landing-description { color: var(--ocean-muted); font-size: 18px; line-height: 1.8; margin-top: 19px; max-width: 48ch; }
+.landing-intro .button { margin-top: 24px; }
+.landing-access { font-size: 13px; color: var(--ocean-muted); margin-top: 12px; }
+.landing-ocean { position: relative; isolation: isolate; overflow: hidden; min-height: 326px; align-self: stretch; border-radius: 12px; background: var(--ocean-deep); color: var(--ocean-paper); display: flex; flex-direction: column; justify-content: space-between; padding: 24px; }
+.landing-contours { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.landing-ocean-label { font-size: 12px; letter-spacing: .12em; font-weight: 500; color: var(--ocean-aqua); text-transform: uppercase; }
+.landing-ocean-caption { padding-top: 100px; }
+.landing-ocean::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #103543b3, #10354300 90%); pointer-events: none; }
+.landing-ocean-caption > span { font-size: 12px; letter-spacing: .09em; color: var(--ocean-aqua); text-transform: uppercase; }
+.landing-ocean-caption h2 { font-size: 30px; line-height: 1.1; font-weight: 500; margin-top: 10px; }
+.landing-ocean-caption p { color: var(--ocean-aqua); font-size: 14px; margin-top: 12px; }
+.landing-first-reading { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .92fr); gap: 56px; border: 1px solid var(--ocean-border); border-radius: 10px; background: var(--ocean-soft); padding: 29px 30px; }
+.landing-reading-copy > .eyebrow { margin-bottom: 13px; }
+.landing-reading-copy h2 { font-size: 29px; font-weight: 550; line-height: 1.15; }
+.landing-reading-copy > p:last-child { font-size: 18px; color: var(--ocean-muted); line-height: 1.8; margin-top: 17px; max-width: 49ch; }
+.landing-reading-copy strong { color: var(--ocean-text); font-weight: 600; }
+.landing-outline { padding-left: 28px; border-left: 1px solid var(--ocean-border); }
+.landing-outline-label { font-size: 12px; color: var(--ocean-muted); letter-spacing: .08em; font-weight: 600; text-transform: uppercase; }
+.landing-outline ol { margin: 16px 0 19px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.landing-outline li { display: flex; align-items: start; gap: 13px; }
+.landing-outline li > span { font-size: 12px; color: var(--ocean-muted); padding-top: 2px; }
+.landing-outline li strong { font-size: 14px; font-weight: 600; }
+.landing-outline li p { font-size: 14px; color: var(--ocean-muted); margin-top: 3px; line-height: 1.6; }
+.landing-outline > a { font-size: 14px; color: var(--ocean-text); text-decoration-color: var(--ocean-border-strong); }
+.landing-outline > a > span { margin-left: 5px; }
+.landing-project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 70px; padding: 40px 0; }
+.landing-project .eyebrow { margin-bottom: 13px; }
+.landing-project h2 { font-size: 26px; line-height: 1.18; font-weight: 550; }
+.landing-project > div:last-child { padding-top: 2px; }
+.landing-project > div > p:not(.eyebrow) { max-width: 62ch; font-size: 18px; line-height: 1.8; color: var(--ocean-muted); }
+.landing-project > div > p + p { margin-top: 12px; }
+.landing-project strong { font-weight: 600; color: var(--ocean-text); }
+.landing-footer { padding: 23px 0 30px; }
+.landing-footer > div { max-width: 570px; }
+.not-found { max-width: 66ch; padding-block: 72px; min-height: 65vh; }
+.not-found h1 { font-size: clamp(34px, 4vw, 54px); margin: 18px 0; font-weight: 600; }
+.not-found > p:not(.eyebrow) { max-width: 56ch; color: var(--ocean-text); }
+.not-found .button { margin-block: 24px; }
+@media (min-width: 1440px) {
+  .landing-frame { width: min(1240px, calc(100% - 96px)); }
+  .landing-hero, .landing-first-reading { gap: 64px; }
+}
+@media (min-width: 1800px) {
+  .landing-frame { width: min(1400px, calc(100% - 128px)); }
+  .landing-hero, .landing-first-reading { gap: 72px; }
+}
+@media (max-width: 1100px) {
+  .landing-hero, .landing-first-reading { gap: 32px; }
+  .landing-project { gap: 40px; }
+}
+@media (max-width: 760px) {
+  .landing-frame { width: calc(100% - 40px); }
+  .landing-header { min-height: 73px; gap: 14px; }
+  .landing-header .public-access { margin-left: auto; font-size: 13px; }
+  .landing-header nav:has(.project-link) { display: none; }
+  .landing-hero { grid-template-columns: minmax(0, 1fr); gap: 27px; padding: 32px 0; }
+  .landing-intro > .eyebrow { font-size: 12px; margin-bottom: 15px; }
+  .landing-intro h1 { font-size: clamp(34px, 8.8vw, 44px); line-height: 1.13; }
+  .landing-description { font-size: 17px; line-height: 1.8; margin-top: 17px; }
+  .landing-intro .button { margin-top: 20px; }
+  .landing-access { font-size: 12px; margin-top: 11px; }
+  .landing-ocean { min-height: 238px; padding: 21px; }
+  .landing-ocean-caption { padding-top: 63px; }
+  .landing-ocean-caption h2 { font-size: 27px; }
+  .landing-first-reading { grid-template-columns: minmax(0, 1fr); gap: 27px; padding: 23px; }
+  .landing-reading-copy h2 { font-size: 27px; }
+  .landing-reading-copy > p:last-child { font-size: 17px; }
+  .landing-outline { border-left: 0; border-top: 1px solid var(--ocean-border); padding: 21px 0 0; }
+  .landing-project { grid-template-columns: minmax(0, 1fr); gap: 21px; padding: 31px 0; }
+  .landing-project h2 { font-size: 27px; }
+  .landing-project > div > p:not(.eyebrow) { font-size: 17px; }
+  .landing-footer { padding-block: 21px 28px; }
+  .not-found { padding-block: 48px; }
+}
+/* At 320px the full wordmark and access label need separate lines. */
+@media (max-width: 380px) {
+  .landing-header { flex-wrap: wrap; gap: 6px 12px; padding-block: 14px; }
+  .landing-header .public-access { flex-basis: 100%; }
+}

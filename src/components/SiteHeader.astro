@@ -1,0 +1,17 @@
+---
+import Brand from './Brand.astro';
+
+interface Props {
+  page: 'home' | 'reader' | 'not-found';
+}
+
+const { page } = Astro.props;
+---
+<header class:list={['site-header', page === 'reader' ? 'reader-header' : 'landing-header']}>
+  <Brand />
+  <nav aria-label="Navegación principal">
+    {page === 'home' && <a class="project-link" href="#proyecto">El proyecto</a>}
+    {page !== 'home' && <a class="home-link" href="/"><span aria-hidden="true">←</span> Inicio</a>}
+  </nav>
+  <span class="public-access"><span aria-hidden="true"></span> Acceso público</span>
+</header>

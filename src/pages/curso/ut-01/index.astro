@@ -1,48 +1,86 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import '../../../styles/reader.css';
 ---
-<SiteLayout title="UT 1 · Nomenclatura náutica, muestra pública" description="Muestra ilustrativa y pública de UT 1: proa, popa, babor, estribor y las dimensiones de una embarcación. No es material oficial." page="sample">
-  <article class="lesson">
-    <header class="lesson-header">
-      <p class="eyebrow">UT 1 · Muestra pública</p>
-      <h1>Nomenclatura náutica</h1>
-      <p class="lead">Para entendernos a bordo, empezamos por nombrar las partes del barco y situarnos en él.</p>
-    </header>
-    <aside class="notice" aria-labelledby="alcance">
-      <h2 id="alcance">Solo una muestra ilustrativa</h2>
-      <p>Este extracto es incompleto y no oficial. No otorga certificación ni tiene validez para el examen del PER. La unidad completa y el resto del curso aún no están disponibles.</p>
+<SiteLayout title="UT 1 · Nomenclatura náutica, muestra pública" description="Muestra parcial y pública de UT 1: proa, popa, babor, estribor y las dimensiones de una embarcación. Contenido ilustrativo y no oficial.">
+  <SiteHeader page="reader" />
+  <div class="reader-layout">
+    <aside class="reader-sidebar" aria-label="Índice del curso y de la muestra">
+      <div class="reader-course-label"><span>Espacio de aprendizaje</span><strong>Teoría del PER</strong><p>Una base para entender<br />lo que pasa a bordo.</p></div>
+      <p class="reader-sidebar-caption">Disponible para leer</p>
+      <div class="reader-active-unit"><span>01</span><div><strong>Nomenclatura náutica</strong><small>Muestra parcial</small></div></div>
+      <nav class="reader-lesson-nav" aria-label="En esta lectura">
+        <a href="#orientacion"><span aria-hidden="true">01</span> Orientarse a bordo</a>
+        <a href="#dimensiones"><span aria-hidden="true">02</span> Forma y dimensiones</a>
+        <a href="#comprueba"><span aria-hidden="true">03</span> Probar un concepto</a>
+      </nav>
+      <div class="reader-future"><span class="reader-sidebar-caption">El resto del temario</span><strong>10 unidades por publicar</strong><p>El objetivo es abrir las 11 unidades teóricas. Aún no están disponibles.</p></div>
+      <div class="reader-sidebar-bottom"><span aria-hidden="true">↗</span><p>Sin cuentas.<br />Sin progreso guardado.</p></div>
     </aside>
-    <section class="lesson-grid" aria-labelledby="orientacion">
-      <div>
-        <h2 id="orientacion">1. Orientarse a bordo</h2>
-        <p>Imagina que estás dentro del barco, mirando hacia la proa. Los nombres de los costados no cambian aunque tú te des la vuelta.</p>
-        <dl>
-          <dt>Proa</dt><dd>La parte delantera de la embarcación.</dd>
-          <dt>Popa</dt><dd>La parte trasera de la embarcación.</dd>
-          <dt>Babor</dt><dd>El costado izquierdo, mirando de popa hacia proa.</dd>
-          <dt>Estribor</dt><dd>El costado derecho, mirando de popa hacia proa.</dd>
-        </dl>
+
+    <main id="contenido" class="reader-main" tabindex="-1">
+      <div class="reader-breadcrumb"><a class="reader-return" href="/"><span aria-hidden="true">←</span> Inicio</a><span>Teoría del PER</span><span aria-hidden="true">/</span><strong>UT 01</strong><span class="reader-sample-label">Muestra</span></div>
+      <div class="reader-reading-layout">
+        <article class="reader-article">
+          <header class="reader-title">
+            <p class="eyebrow">01 / Nomenclatura náutica</p>
+            <h1>Primero, ubícate.</h1>
+            <p>Un barco tiene su propio vocabulario. Empezamos por cuatro palabras que evitan muchas confusiones.</p>
+          </header>
+          <div class="reader-note"><span class="reader-note-icon" aria-hidden="true">i</span><p>Estás leyendo una <strong>muestra parcial de UT 1</strong>, no la unidad completa. Contenido ilustrativo y no oficial. No otorga certificación ni tiene validez para el examen del PER.</p></div>
+
+          <section class="reader-section" id="orientacion" aria-labelledby="orientacion-titulo">
+            <p class="reader-section-label">Concepto 01</p>
+            <h2 id="orientacion-titulo">Una referencia que no cambia</h2>
+            <p>Para nombrar los costados, imagina que miras <strong>de popa hacia proa</strong>. Babor queda a la izquierda y estribor a la derecha, aunque después te gires.</p>
+            <figure class="reader-diagram">
+              <div class="reader-diagram-top"><strong>Proa</strong><span>Parte delantera</span></div>
+              <div class="reader-diagram-center"><div><strong>Babor</strong><span>Costado izquierdo</span></div><div class="reader-reference" aria-hidden="true"><span>↑</span><i></i></div><div><strong>Estribor</strong><span>Costado derecho</span></div></div>
+              <div class="reader-diagram-bottom"><strong>Popa</strong><span>Parte trasera</span></div>
+              <figcaption>Vista desde arriba · Mirando hacia proa</figcaption>
+            </figure>
+            <p class="reader-takeaway"><strong>Quédate con esto:</strong> babor no es siempre tu izquierda. Es el costado izquierdo del barco cuando miras hacia proa.</p>
+          </section>
+
+          <section class="reader-section" id="dimensiones" aria-labelledby="dimensiones-titulo">
+            <p class="reader-section-label">Concepto 02</p>
+            <h2 id="dimensiones-titulo">Tres medidas para describirlo</h2>
+            <p>El <strong>casco</strong> es el cuerpo de la embarcación. Para describir su tamaño distinguimos, entre otras medidas:</p>
+            <dl class="reader-definitions">
+              <div><dt>Eslora</dt><dd>Longitud de la embarcación, de proa a popa.</dd></div>
+              <div><dt>Manga</dt><dd>Anchura de la embarcación.</dd></div>
+              <div><dt>Calado</dt><dd>Distancia vertical entre la línea de flotación y la parte más baja del casco.</dd></div>
+            </dl>
+            <p>La <strong>quilla</strong> recorre longitudinalmente la parte inferior del casco. Son nociones iniciales: aquí no se desarrollan las definiciones reglamentarias de cada medida.</p>
+          </section>
+
+          <section class="reader-concept-check" id="comprueba" aria-labelledby="comprueba-titulo">
+            <p class="reader-section-label">Prueba un concepto</p>
+            <h2 id="comprueba-titulo">Te giras y miras hacia popa.<br />¿Ha cambiado babor de costado?</h2>
+            <p>Piensa en la referencia del barco y después consulta la explicación. No es un test de examen y no se guardan respuestas.</p>
+            <details>
+              <summary>Ver la explicación</summary>
+              <p>No, babor sigue siendo el mismo costado. Los nombres se fijan mirando de popa hacia proa; no cambian cuando tú te giras. Si miras hacia popa, babor queda a tu derecha.</p>
+            </details>
+          </section>
+
+          <div class="reader-end"><p class="eyebrow">Hasta aquí llega la muestra</p><p>La teoría de las 11 unidades será pública, sin registro. La unidad completa y el resto del curso aún no están disponibles.</p><a href="/">Volver al inicio <span aria-hidden="true">→</span></a></div>
+          <p class="reader-disclaimer">Esta muestra no sustituye la formación práctica ni la documentación oficial vigente. Consulta siempre el temario y la convocatoria de la administración competente.</p>
+        </article>
+        <aside class="reader-context" aria-label="Contexto de la lectura">
+          <span class="reader-aside-symbol" aria-hidden="true">↗</span>
+          <p class="reader-sidebar-caption">En esta muestra</p>
+          <h2>Una base común.</h2>
+          <p>Nombrar las partes del barco es el primer paso para entender las indicaciones a bordo.</p>
+          <hr />
+          <strong>No necesitas experiencia</strong>
+          <p>Lee a tu ritmo y vuelve a los conceptos cuando quieras.</p>
+          <span class="reader-aside-tag">Lectura abierta</span>
+        </aside>
       </div>
-      <figure class="boat-figure">
-        <img src="/images/embarcacion.svg" width="640" height="420" alt="Esquema visto desde arriba: proa en el extremo superior, popa en el inferior, babor a la izquierda y estribor a la derecha." />
-        <figcaption>La referencia siempre es mirar hacia proa.</figcaption>
-      </figure>
-    </section>
-    <section class="reading-section" aria-labelledby="dimensiones">
-      <h2 id="dimensiones">2. Forma y dimensiones</h2>
-      <p>El <strong>casco</strong> es el cuerpo de la embarcación. Para describir su tamaño distinguimos, entre otras medidas:</p>
-      <dl>
-        <dt>Eslora</dt><dd>La longitud de la embarcación, de proa a popa.</dd>
-        <dt>Manga</dt><dd>La anchura de la embarcación.</dd>
-        <dt>Calado</dt><dd>La distancia vertical entre la línea de flotación y la parte más baja del casco.</dd>
-      </dl>
-      <p>La <strong>quilla</strong> recorre longitudinalmente la parte inferior del casco. Estas nociones iniciales ayudan a interpretar las descripciones de un barco; aquí no se desarrollan las definiciones reglamentarias de cada medida.</p>
-    </section>
-    <section class="reading-section" aria-labelledby="recuerda">
-      <h2 id="recuerda">3. Qué recordar</h2>
-      <p>Si alguien te pide mirar a estribor, no te está indicando necesariamente tu derecha en ese momento: te señala el costado derecho del barco mirando hacia proa. Esa referencia común evita confusiones.</p>
-      <p>Hasta aquí llega esta muestra. La teoría de las 11 unidades será pública, sin registro; este prototipo solo contiene UT 1 de forma parcial.</p>
-      <a class="text-link" href="/">Volver al inicio <span aria-hidden="true">↗</span></a>
-    </section>
-  </article>
+      <SiteFooter reader />
+    </main>
+  </div>
 </SiteLayout>
