@@ -23,7 +23,7 @@ Ejecutar directamente las pruebas independientes congeladas en el commit `66b663
 ```sh
 DIST_DIR="$PWD/dist" node --test tests/acceptance/artifact.test.mjs
 SITE_BASE_URL=http://127.0.0.1:4321 node --test tests/acceptance/http.test.mjs
-node --test tests/static-site.test.mjs
+node --test tests/static-site.test.mjs tests/gen3-config.test.mjs
 # Repetir HTTP contra el origen real después de publicar:
 SITE_BASE_URL=https://SU-ORIGEN-AMPLIFY node --test tests/acceptance/http.test.mjs
 git diff 66b663a02f117cd60f2478e9ffd71211ec5f41d6c05209020a1bcf812124e6ae -- tests/acceptance/
@@ -31,15 +31,39 @@ git diff 66b663a02f117cd60f2478e9ffd71211ec5f41d6c05209020a1bcf812124e6ae -- tes
 
 Sin `SITE_BASE_URL`, las pruebas HTTP se omiten explícitamente: eso no valida el alojamiento. Revisar también móvil y escritorio, teclado, foco visible, contraste, ausencia de desbordamiento y lectura con tecnología de asistencia. Los criterios completos están en `tests/acceptance/CONTRACT.md`.
 
-## Amplify: pasos manuales antes de publicar
+## Amplify Gen 3: configuración y publicación
 
-Este repositorio no identifica una aplicación ni acredita una URL publicada. No se han cambiado recursos AWS. El propietario debe:
+La aplicación existente es **Amplify Gen 3**, en `eu-north-1`. Su configuración nativa está en `amplify.jsonc`: instala con `npm ci`, compila con `npm run build` y publica `dist/`. `amplify.yml` conserva la configuración de Hosting clásico; no debe tomarse como evidencia de la configuración efectiva de esta aplicación Gen 3.
 
-1. Abrir AWS Amplify en la región y cuenta existentes, seleccionar la aplicación conectada y confirmar repositorio y rama `spike/amplify-static`. No crear recursos ni dominios nuevos para esta prueba.
-2. En **Hosting > Build settings**, comprobar que se usa `amplify.yml` del repositorio: Node 22.23.4, `npm ci`, `npm run build` y artefactos `dist/**/*`. Elegir una imagen de compilación con `nvm` y esa versión de Node disponible. No añadir backend ni adaptador SSR.
-3. En **Hosting > Rewrites and redirects**, quitar cualquier fallback SPA a `index.html` con estado 200. Configurar la respuesta de ruta inexistente a `/404.html` con estado **404 (Rewrite)**, por ejemplo origen `/<*>`, destino `/404.html`, tipo 404; no usar 200, 301 ni 302. Confirmar que `/` y `/curso/ut-01/` siguen sirviéndose sin redirección. La configuración de consola no vive en `amplify.yml`.
-4. Solo tras la aprobación del propietario, publicar el commit revisado y ejecutar el build de la rama. Copiar el origen HTTPS mostrado por Amplify y ejecutar las pruebas HTTP anteriores contra él. Comprobar el SVG y una ruta inexistente. Hacer después un segundo cambio pequeño revisado y repetir para verificar el redespliegue. Un build verde no prueba estas respuestas HTTP.
-5. Revisar **Billing and Cost Management > Credits / Free Tier / Bills** y el uso de Amplify para la cuenta concreta, incluidos vencimiento de créditos, cuotas y posible retraso de medición. No hay evidencia aquí de elegibilidad gratuita ni de un límite duro de gasto. Los presupuestos y alertas no son por sí solos un corte de facturación.
-6. Para parar nuevos despliegues, en **App settings > Branch settings**, seleccionar la rama y desactivar **Enable auto build**. Cancelar cualquier build activo. Para retirar el experimento, el propietario puede desconectar/eliminar la rama de alojamiento en esa consola tras confirmar qué URL deja de servir y qué recursos permanecen. Desactivar auto build no retira lo ya publicado ni garantiza coste cero.
+Los despliegues de producción `yfbbg6awb6` y `qru3rfy91r` fallaron con `GIT_CLONE_FAILED` antes de ejecutar la instalación o compilación del sitio. CloudWatch solo contenía una validación informativa de autenticación, sin un error de Astro. El repositorio es público y el commit de `main` sí pudo clonarse localmente. Eso no demuestra que la integración Git de AWS funcione ni identifica la causa interna de AWS.
 
-Ni la publicación, ni el redespliegue, ni los ajustes de consola, ni la facturación quedan verificados por las pruebas locales.
+Además, la aplicación tenía `Web.BuildConfig.OutputDirectory = ".amplify"`, pero esta compilación estática genera `dist/`. Se corrigió también el ajuste remoto a `dist` con `aws amplifygen3 app edit --app per-online-course --output-dir dist --profile free-per-course --region eu-north-1`. `amplify.jsonc` conserva el mismo valor en el repositorio, y `tests/gen3-config.test.mjs` comprueba la configuración y las páginas generadas. Esta corrección no repara por sí misma el fallo de clonación.
+
+### Alternativa a la clonación gestionada
+
+Tras compilar y validar localmente, una publicación de artefactos evita el paso Git y la compilación remota. **Requiere aprobación expresa del propietario antes de ejecutar producción**:
+
+```sh
+npm run build
+node --test tests/static-site.test.mjs tests/gen3-config.test.mjs tests/acceptance/artifact.test.mjs
+# Solo después de aprobar el despliegue de producción:
+aws amplifygen3 deploy --app per-online-course --env production --prebuilt dist --profile free-per-course --region eu-north-1
+```
+
+Se carga únicamente el artefacto estático, no las notas locales ni las habilidades. No utilizar `--allow-destroy`: el backend existente debe conservarse.
+
+Con aprobación del propietario se publicó el artefacto como `e8bg9wlmlp`, con estado `SUCCEEDED` y sin migraciones aplicadas. Su URL inmutable, `https://e8bg9wlmlp--per-online-course-kku2r4.amplify.app/`, devolvió HTTP 200 para portada, muestra UT 1 y SVG. La URL estable de producción siguió devolviendo HTTP 404 pese a señalar ese despliegue como activo. Dos intentos de promoción explícita fueron rechazados con `Alias routing was concurrently modified`. Activar la promoción automática tampoco resolvió el problema. No se afirma que el alojamiento esté completamente validado.
+
+Después de publicar, obtener el origen de producción y comprobar el comportamiento real:
+
+```sh
+SITE_BASE_URL=https://per-online-course-kku2r4.amplify.app node --test tests/acceptance/http.test.mjs
+```
+
+Las pruebas HTTP congeladas no envían `User-Agent`; AWS responde HTTP 403 e indica expresamente que falta esa cabecera. Una comparación cambiando solo esa cabecera devolvió HTTP 200 en la URL inmutable. Los archivos de `tests/acceptance/` siguen intactos: cualquier corrección del cliente de pruebas debe revisarse por separado. Además, una ruta inexistente en la URL inmutable devolvió HTTP 404 en texto plano, no la página española personalizada; ese requisito sigue pendiente.
+
+Una publicación directa es una alternativa operativa, no prueba que los futuros despliegues Git estén reparados. Si la clonación gestionada vuelve a fallar, revisar la conexión GitHub en la consola y, si persiste, abrir un caso con AWS indicando el ID de despliegue, región y hora. Los logs actuales no permiten afirmar que falten permisos GitHub.
+
+Antes de reactivar despliegues automáticos, revisar el repositorio/rama y la configuración efectiva. No hacer push a `main` sin aprobar el despliegue: producción está configurada para reaccionar a `PUSH`.
+
+La aplicación tiene un backend creado previamente. Este prototipo no lo utiliza ni lo elimina. Comprobar elegibilidad y consumo en Billing/Free Tier para esta cuenta; ni las pruebas locales ni una publicación exitosa garantizan coste cero. La validación completa en vivo, la reparación de la URL estable y el comportamiento de las rutas inexistentes siguen pendientes. No se deben repetir compilaciones para resolver estos fallos sin evidencia nueva.
