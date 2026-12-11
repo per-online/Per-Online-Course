@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Orientación a bordo</title>
+  <desc id="desc">Embarcación vista desde arriba, mirando hacia proa: babor a la izquierda y estribor a la derecha. La popa está abajo.</desc>
+  <rect width="640" height="420" rx="24" fill="#e6eeeb"/>
+  <g fill="none" stroke="#2c7a7b" stroke-width="2" opacity=".25">
+    <path d="M32 100q32-15 64 0t64 0M32 320q32-15 64 0t64 0M480 100q32-15 64 0t64 0M480 320q32-15 64 0t64 0"/>
+    <ellipse cx="320" cy="220" rx="124" ry="164"/>
+  </g>
+  <path d="M320 65Q243 124 258 332Q320 355 382 332Q397 124 320 65Z" fill="#f5f2eb" stroke="#1a2e40" stroke-width="4"/>
+  <path d="M320 98Q278 145 280 211H360Q362 145 320 98Z" fill="#c59b27"/>
+  <rect x="280" y="229" width="80" height="70" rx="10" fill="#2c7a7b"/>
+  <path d="M276 317H364M320 65V40M258 210H190M382 210H450M320 345V370" fill="none" stroke="#1a2e40" stroke-width="2"/>
+  <g fill="#1a2e40" font-family="system-ui, sans-serif" font-size="20" font-weight="600" text-anchor="middle">
+    <text x="320" y="28">PROA</text>
+    <text x="125" y="217">BABOR</text>
+    <text x="515" y="217">ESTRIBOR</text>
+    <text x="320" y="398">POPA</text>
+  </g>
+</svg>

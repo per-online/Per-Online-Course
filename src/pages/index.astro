@@ -1,0 +1,44 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Aprende náutica en abierto" description="Una primera muestra pública para estudiar el PER: descubre la nomenclatura náutica a tu ritmo, sin registro." page="home">
+  <section class="hero" aria-labelledby="bienvenida">
+    <div>
+      <p class="eyebrow">Patrón de Embarcaciones de Recreo</p>
+      <h1 id="bienvenida">Tu primera singladura empieza aquí.</h1>
+      <p class="lead">Entiende el barco antes de hacerte a la mar. Un espacio abierto para acercarte a la teoría del PER, concepto a concepto y a tu ritmo.</p>
+      <a class="button" href="/curso/ut-01/">Explorar la muestra de UT 1 <span aria-hidden="true">↗</span></a>
+      <p class="small">Acceso público · Sin cuenta · Sin coste de acceso</p>
+    </div>
+    <figure class="boat-figure">
+      <img src="/images/embarcacion.svg" width="640" height="420" alt="Vista superior de una embarcación: proa arriba, popa abajo, babor a la izquierda y estribor a la derecha, mirando hacia proa." />
+      <figcaption>El primer rumbo: conocer tu embarcación.</figcaption>
+    </figure>
+  </section>
+  <section class="section-block" aria-labelledby="rumbo">
+    <p class="eyebrow">Un proyecto en sus primeros pasos</p>
+    <h2 id="rumbo">La teoría, a la vista de todos.</h2>
+    <p>Las 11 unidades teóricas serán públicas, sin barrera de registro. Por ahora solo está disponible esta pequeña muestra de UT 1: no es un curso completo ni material oficial.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="card-number" aria-hidden="true">01</span>
+        <h3>Un lenguaje compartido</h3>
+        <p>Proa, popa, babor y estribor: empieza por las palabras que nos orientan a bordo.</p>
+      </article>
+      <article class="card">
+        <span class="card-number" aria-hidden="true">02</span>
+        <h3>Lectura sin barreras</h3>
+        <p>Abre la muestra desde el móvil o el ordenador. No necesitas iniciar sesión.</p>
+      </article>
+      <article class="card">
+        <span class="card-number" aria-hidden="true">03</span>
+        <h3>Un alcance honesto</h3>
+        <p>Este prototipo prueba la publicación de páginas. No incluye tests de examen ni certificaciones.</p>
+      </article>
+    </div>
+  </section>
+  <aside class="notice" aria-labelledby="aviso">
+    <h2 id="aviso">Antes de zarpar</h2>
+    <p>Este contenido ilustrativo no sustituye la formación práctica ni la documentación oficial. Consulta siempre el temario vigente y la convocatoria de la administración competente.</p>
+  </aside>
+</SiteLayout>
